@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: lakindu-portfolio
+    runtime: static
+    buildCommand: npm ci --ignore-scripts && npm run build
+    staticPublishPath: ./build
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: PUBLIC_URL
+        value: /
+      - key: CI
+        value: true
+      - key: GENERATE_SOURCEMAP
+        value: false
+      - key: BROWSERSLIST_IGNORE_OLD_DATA
+        value: true

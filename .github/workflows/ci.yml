@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build portfolio
+    name: Test and build portfolio
     runs-on: ubuntu-latest
 
     steps:
@@ -36,7 +36,7 @@ jobs:
         env:
           CI: true
 
-      - name: Build production application
+      - name: Build GitHub Pages bundle
         run: npm run build
         env:
           CI: true
@@ -47,6 +47,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./build
+
+      - name: Verify Render root-path build
+        run: npm run build
+        env:
+          CI: true
+          PUBLIC_URL: /
+          GENERATE_SOURCEMAP: false
+          BROWSERSLIST_IGNORE_OLD_DATA: true
 
   deploy:
     name: Deploy to GitHub Pages
@@ -64,3 +72,20 @@ jobs:
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-render:
+    name: Trigger Render deployment
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deploy Hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "RENDER_DEPLOY_HOOK_URL secret is not set; skipping Render deploy hook."
+            exit 0
+          fi
+          curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL"
