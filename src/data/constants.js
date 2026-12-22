@@ -1,18 +1,22 @@
 
 
+import ternboardLanding from "../images/ternboard-landing.png";
+
 export const Bio = {
-  name: "Lakindu Kualuarachchi",
+  name: "Lakindu Kaluarachchi",
   roles: [
     "Full Stack Developer",
     "Software Developer",
     "UI/UX Designer",
     "Programmer",
  ],
-description: "A motivated and adaptable individual with a passion for learning and delivering quality results. I embrace challenges with a positive mindset and strive to make a meaningful impact.",
-github: "https://github.com/Lakindu24",
-resume: "",
-linkedin: "https://www.linkedin.com/in/lakindu-kaluarachchi/",
-insta: "https://www.instagram.com/lakindu_naveesha/"
+  description:
+    "I build practical, user-focused web products with React, Node.js, and the MERN stack. I enjoy turning complex workflows into clear, reliable digital experiences.",
+  github: "https://github.com/Lakindu24",
+  resume: "",
+  email: "",
+  linkedin: "https://www.linkedin.com/in/lakindu-kaluarachchi/",
+  insta: "https://www.instagram.com/lakindu_naveesha/",
 };
 
 export const skills = [
@@ -189,7 +193,7 @@ export const skills = [
           "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
       },
       {
-        name: "Tenserflow",
+        name: "TensorFlow",
         image:
           "https://static-00.iconduck.com/assets.00/tensorflow-icon-1911x2048-1m2s54vn.png",
       },
@@ -200,7 +204,7 @@ export const skills = [
           "https://assets.stickpng.com/images/63c2e4c9c4baad4ce22bf9ef.png",
       },
       {
-        name: "Sk Learn Kit",
+        name: "scikit-learn",
         image:
           "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Scikit_learn_logo_small.svg/2560px-Scikit_learn_logo_small.svg.png",
       },
@@ -255,9 +259,9 @@ export const education = [
     id: 1,
     img: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150011/University_ofydph.jpg", 
     school: "Informatics Institute of Technology (IIT) ",
-    date: "September 2022 - Present",
-    desc: "A final-year Software Engineering undergraduate with a strong foundation in full-stack web development. Proficient in the MERN stack (MongoDB, Express.js, React, Node.js) with hands-on experience building and deploying scalable web applications. Eager to apply my solid academic knowledge and technical skills to contribute to innovative software solutions in a professional environment",
-    degree: "BSC (HONS in Computer Science)",
+    date: "2022 - Present",
+    desc: "Studying computer science with a focus on software engineering and full-stack web development. Coursework and projects have strengthened my understanding of application architecture, databases, teamwork, and problem-solving.",
+    degree: "BSc (Hons) Computer Science",
   },
   {
     id: 2,
@@ -271,7 +275,7 @@ export const education = [
     id: 3,
     img: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760149918/School_mz9ecz.jpg", 
     school: "Taxila Central College, Horana",
-    date: "2012- 2020",
+    date: "2012 - 2020",
     desc: "I completed my secondary education at Taxila Central College from 2012 to 2020, where I developed a strong academic foundation and a passion for learning. I achieved excellent results in the G.C.E. Ordinary Level examination and successfully passed the G.C.E. Advanced Level examination in the Physical Science stream, demonstrating my dedication and capability in analytical and technical subjects.",
   },
 ];
@@ -279,43 +283,76 @@ export const education = [
 
 export const projects = [
   {
-    id: 11,
-    title: "TalentHub",
-    date: "Jan 2025 - Present",
-    description: "Talent Hub SLT Internship Portal is a comprehensive MERN stack-based web application designed to streamline internship management at Sri Lanka Telecom. The platform features role-based dashboards for Admins, Supervisors, and Interns, enabling digital onboarding, QR-code and manual attendance tracking, daily progress logbooks, and automated reporting. Admins can oversee the entire program, manage CV approvals, and generate insights, while Supervisors monitor their interns' progress, creating a centralized, efficient ecosystem for the internship lifecycle.",
-    image: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150401/TalentHub_tp5ceq.png",
-    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "OAuth", "REST APIs"],
-    category: "web app",
-    github: "https://github.com/Lakindu24/TalentHub",
+    id: 15,
+    title: "Ternboard — Internship Management System",
+    date: "Present",
+    description: "Production internship management system hosted for Sri Lanka Telecom, actively maintained and evolved with full-stack ownership across intern onboarding, tracking, and administrative workflows.",
+    problem: "Managing active internship cohorts, approvals, and daily operations requires a reliable, centralized production portal.",
+    role: "Full-stack development & product ownership",
+    highlights: [
+      "Hosted production deployment at ternboard.slt.com.lk",
+      "End-to-end internship lifecycle and administrative workflows",
+      "Ongoing feature development, maintenance, and production support",
+    ],
+    outcome: "Running as an active production platform supporting internship operations at Sri Lanka Telecom.",
+    image: ternboardLanding,
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+    category: "web-app",
+    demo: "https://ternboard.slt.com.lk/",
+    github: "https://github.com/Lakindu24/IMS-Final",
   },
   {
-    id: 12,
-    title: "Internship Management System",
-    date: "Jan 2025 - Present",
-    description: "Intern Management System is a full-stack MERN application developed to digitize and streamline the entire internship lifecycle at Sri Lanka Telecom. The system features role-based dashboards for Admins, Supervisors, and Interns, enabling automated onboarding, QR-code attendance tracking, daily progress logbooks, and comprehensive reporting. It reduces administrative overhead by providing real-time monitoring, CV approval workflows, and centralized communication tools.",
-    image: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150474/Intern_Management_System_azv7vp.png",
+    id: 11,
+    title: "TalentHub",
+    date: "2025",
+    description: "A MERN-based internship operations platform for Sri Lanka Telecom that brings onboarding, attendance, progress tracking, approvals, and reporting into one workflow.",
+    problem: "Internship administration was spread across manual processes, making attendance, approvals, and progress difficult to monitor consistently.",
+    role: "Full-stack development",
+    highlights: [
+      "Role-based dashboards for administrators, supervisors, and interns",
+      "QR and manual attendance with daily progress logbooks",
+      "CV approval workflows and centralized reporting",
+    ],
+    outcome: "Created a single operational view of the internship lifecycle and reduced reliance on disconnected manual records.",
+    image: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150401/TalentHub_tp5ceq.png",
     tags: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT", "OAuth", "REST APIs"],
-    category: "web app",
-    github: "https://github.com/Lakindu24/IMS",
+    category: "web-app",
+    github: "https://github.com/Lakindu24/TalentHub",
   },
   {
     id: 13,
     title: "My Personal Portfolio",
     date: "2025",
-    description: "A sophisticated full-stack portfolio engineered with React.js and Three.js, featuring real-time 3D visualizations and interactive web experiences. This platform demonstrates advanced frontend architecture, performance optimization, and modern development practices through an immersive digital environment that showcases cutting-edge projects and technical expertise. 🚀",
+    description: "A responsive React portfolio that combines data-driven sections, subtle motion, and a Three.js star field to present selected work, skills, and education.",
+    problem: "A generic résumé alone could not communicate projects, technical range, and design thinking in an engaging format.",
+    role: "Frontend development and UI design",
+    highlights: [
+      "Reusable sections powered by centralized portfolio data",
+      "Responsive layouts with motion and reduced-motion support",
+      "Interactive project browsing and a lightweight Three.js background",
+    ],
+    outcome: "Built a focused destination for reviewing selected projects, technical capabilities, and academic background.",
     image: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150523/image_1_pwltwr.png",
-    tags: ["React Js", "ThreeJs", "Node Js", "Express Js", "Redux"],
-    category: "Portfolio web",
+    tags: ["React.js", "Three.js", "Styled Components", "Framer Motion"],
+    category: "portfolio",
     github: "https://github.com/Lakindu24/portfolio",
   },
   {
     id: 14,
     title: "Devora",
     date: "2025",
-    description: "This is a MERN stack-based internal dashboard application designed to streamline software development workflows at Sri Lanka Telecom. Developers can authenticate via Google OAuth to monitor real-time commit activity, track pull requests, and view team progress. The application also features an admin panel, allowing project managers to oversee repository access, generate code contribution reports, and manage team permissions effortlessly.",
+    description: "An internal MERN dashboard for reviewing development activity, pull requests, team progress, repository access, and contribution reports in one place.",
+    problem: "Development activity and access management were difficult to understand across separate Bitbucket views and manual reports.",
+    role: "Full-stack development",
+    highlights: [
+      "Google OAuth authentication and role-aware access",
+      "Commit, pull-request, and team-progress monitoring",
+      "Administrative reporting and repository permission management",
+    ],
+    outcome: "Centralized the signals project managers and developers need to review delivery progress and repository access.",
     image: "https://res.cloudinary.com/dn2tuj9uh/image/upload/v1760150563/Devora_w2lyl4.png",
-    tags: ["Node", "React", "Java Script"],
-    category: "web sites",
+    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "Google OAuth"],
+    category: "web-app",
     github: "https://github.com/Lakindu24/BitBucket-Dashboard",
   }
 

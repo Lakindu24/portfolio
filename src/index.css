@@ -9,6 +9,16 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The navbar shrinks to 64px on tablets and phones. */
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 72px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -29,6 +39,19 @@ body {
   margin: 0px !important;
   padding: 0;
   font-family: "Montserrat", sans-serif;
+  /* Guard against any decorative element causing sideways scrolling on phones. */
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
 }
 
 /* width */

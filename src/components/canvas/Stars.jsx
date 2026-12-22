@@ -1,8 +1,5 @@
-import React, { useEffect, useMemo, useRef, Suspense } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
-import * as random from "maath/random/dist/maath-random.esm";
-import styled from "styled-components";
+import React, { useEffect, useRef } from "react";
+import styled, { useTheme } from "styled-components";
 
 const StyledCanvasWrapper = styled.div`
   position: fixed;
@@ -11,76 +8,100 @@ const StyledCanvasWrapper = styled.div`
   z-index: 0;
 `;
 
-const FRAME_INTERVAL = 50;
+const StyledCanvas = styled.canvas`
+  display: block;
+  width: 100%;
+  height: 100%;
+`;
 
-const useSlowRotation = (ref) => {
-  const { invalidate } = useThree();
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timerId;
-
-    const renderNextFrame = () => {
-      if (document.visibilityState !== "visible" || reducedMotion) return;
-      if (ref.current) {
-        ref.current.rotation.x -= 0.0015;
-        ref.current.rotation.y -= 0.002;
-        invalidate();
-      }
-      timerId = window.setTimeout(renderNextFrame, FRAME_INTERVAL);
-    };
-
-    const handleVisibilityChange = () => {
-      window.clearTimeout(timerId);
-      if (document.visibilityState === "visible" && !reducedMotion) renderNextFrame();
-    };
-
-    if (!reducedMotion) renderNextFrame();
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => {
-      window.clearTimeout(timerId);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, [invalidate, ref]);
-};
-
-const Stars = (props) => {
-  const ref = useRef();
-  const sphere = useMemo(() =>
-    random.inSphere(new Float32Array(1800), { radius: 1.35 }),
-    []
-  );
-
-  useSlowRotation(ref);
-
-  return (
-    <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
-        <PointMaterial
-          transparent
-          color="#f272c8"
-          size={0.0025}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
-      </Points>
-    </group>
-  );
-};
+const STAR_COUNT = 140;
 
 const StyledStarsCanvas = () => {
+  const canvasRef = useRef(null);
+  const theme = useTheme();
+  const isLight = theme.mode === "light";
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let animId = 0;
+
+    const stars = Array.from({ length: STAR_COUNT }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.35 + 0.45,
+      vx: (Math.random() - 0.5) * 0.00018,
+      vy: -Math.random() * 0.00022 - 0.00005,
+      alpha: Math.random() * 0.55 + 0.25,
+    }));
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        if (!reducedMotion) {
+          s.x = (s.x + s.vx + 1) % 1;
+          s.y = (s.y + s.vy + 1) % 1;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = isLight
+          ? `rgba(133, 76, 230, ${s.alpha * 0.45})`
+          : `rgba(242, 114, 200, ${s.alpha})`;
+        ctx.fill();
+      }
+    };
+
+    const loop = () => {
+      if (document.visibilityState === "visible" && !reducedMotion) {
+        drawFrame();
+        animId = window.requestAnimationFrame(loop);
+      }
+    };
+
+    const handleVisibility = () => {
+      window.cancelAnimationFrame(animId);
+      if (document.visibilityState === "visible" && !reducedMotion) {
+        animId = window.requestAnimationFrame(loop);
+      }
+    };
+
+    resize();
+    drawFrame();
+    if (!reducedMotion) {
+      animId = window.requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      window.cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [isLight]);
+
   return (
-    <StyledCanvasWrapper>
-      <Canvas
-        camera={{ position: [0, 0, 1] }}
-        frameloop="demand"
-        dpr={1}
-        gl={{ antialias: false, powerPreference: "high-performance" }}
-      >
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
-      </Canvas>
+    <StyledCanvasWrapper aria-hidden="true">
+      <StyledCanvas ref={canvasRef} />
     </StyledCanvasWrapper>
   );
 };

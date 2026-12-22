@@ -30,6 +30,10 @@ const Wrapper = styled.div`
   @media (max-width: 768px) {
     padding: 0 16px;
   }
+
+  @media (max-width: 400px) {
+    padding: 0 12px;
+  }
 `;
 
 const Header = styled.div`
@@ -38,6 +42,10 @@ const Header = styled.div`
   align-items: center;
   margin-bottom: 52px;
   text-align: center;
+
+  @media (max-width: 768px) {
+    margin-bottom: 36px;
+  }
 `;
 
 const Eyebrow = styled.p`
@@ -51,7 +59,7 @@ const Eyebrow = styled.p`
 
 const Title = styled.h2`
   position: relative;
-  font-size: clamp(44px, 6vw, 64px);
+  font-size: clamp(36px, 9vw, 64px);
   font-weight: 800;
   letter-spacing: -0.055em;
   background: linear-gradient(135deg, ${({ theme }) => theme.text_primary}, ${({ theme }) => theme.primary});
@@ -81,6 +89,7 @@ const Desc = styled.p`
   line-height: 1.75;
 
   @media (max-width: 768px) {
+    margin-top: 28px;
     font-size: 15px;
   }
 `;
@@ -109,8 +118,25 @@ const Journey = styled(VerticalTimeline)`
   }
 
   @media only screen and (max-width: 1169px) {
-    &::before { left: 24px; }
+    /* Centre the line on the 40px icon the library uses below 1170px. */
+    &::before { left: 19px; }
     .vertical-timeline-element { margin: 2.5em 0; }
+  }
+
+  @media only screen and (max-width: 480px) {
+    padding: 1em 0;
+
+    &::before { left: 15px; }
+    .vertical-timeline-element { margin: 2em 0; }
+
+    .vertical-timeline-element-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .vertical-timeline-element-content {
+      margin-left: 46px;
+    }
   }
 `;
 
@@ -125,9 +151,9 @@ const Education = () => (
         </Desc>
       </Header>
 
-      <Journey>
-        {education.map((item, index) => (
-          <EducationCard key={`education-${index}`} education={item} />
+      <Journey animate={false}>
+        {education.map((item) => (
+          <EducationCard key={item.id} education={item} />
         ))}
       </Journey>
     </Wrapper>

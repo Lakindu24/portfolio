@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { LinkedIn } from "@mui/icons-material";
+import { GitHub, LinkedIn } from "@mui/icons-material";
 import { Bio } from "../../data/constants";
 
 const FooterContainer = styled.footer`
@@ -54,6 +54,7 @@ const Tagline = styled.p`
   color: ${({ theme }) => theme.text_secondary};
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.6;
 `;
 
 const Nav = styled.nav`
@@ -62,6 +63,11 @@ const Nav = styled.nav`
   justify-content: center;
   gap: 10px 34px;
   margin-top: 34px;
+
+  @media (max-width: 600px) {
+    gap: 4px 20px;
+    margin-top: 26px;
+  }
 `;
 
 const NavLink = styled.a`
@@ -71,6 +77,11 @@ const NavLink = styled.a`
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
+
+  @media (max-width: 600px) {
+    padding: 8px 2px;
+    font-size: 15px;
+  }
 
   &::after {
     content: "";
@@ -83,6 +94,10 @@ const NavLink = styled.a`
     background: ${({ theme }) => theme.primary};
     transform: scaleX(0);
     transition: transform 0.2s ease;
+
+    @media (max-width: 600px) {
+      bottom: 2px;
+    }
   }
 
   &:hover { color: ${({ theme }) => theme.primary}; }
@@ -91,6 +106,7 @@ const NavLink = styled.a`
 
 const SocialMediaIcons = styled.div`
   display: flex;
+  gap: 12px;
   margin-top: 36px;
 `;
 
@@ -113,29 +129,36 @@ const Copyright = styled.p`
   width: 100%;
   margin-top: 38px;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 1px solid ${({ theme }) => theme.border};
   color: ${({ theme }) => theme.text_secondary};
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.6;
 `;
 
-const Footer = () => (
-  <FooterContainer>
-    <FooterWrapper>
-      <Logo href="#About">Lakindu Kualuarachchi</Logo>
-      <Tagline>Full Stack Developer · Software Developer · UI/UX Designer</Tagline>
-      <Nav aria-label="Footer navigation">
-        <NavLink href="#About">About</NavLink>
-        <NavLink href="#Skills">Skills</NavLink>
-        <NavLink href="#Projects">Projects</NavLink>
-        <NavLink href="#Education">Education</NavLink>
-      </Nav>
-      <SocialMediaIcons>
-        <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedIn /></SocialMediaIcon>
-      </SocialMediaIcons>
-      <Copyright>© 2025 Lakindu Kualuarachchi. All rights reserved.</Copyright>
-    </FooterWrapper>
-  </FooterContainer>
-);
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <FooterContainer>
+      <FooterWrapper>
+        <Logo href="#About">{Bio.name}</Logo>
+        <Tagline>Full Stack Developer · Software Developer · UI/UX Designer</Tagline>
+        <Nav aria-label="Footer navigation">
+          <NavLink href="#About">About</NavLink>
+          <NavLink href="#Skills">Skills</NavLink>
+          <NavLink href="#Projects">Projects</NavLink>
+          <NavLink href="#Education">Education</NavLink>
+          <NavLink href="#Contact">Contact</NavLink>
+        </Nav>
+        <SocialMediaIcons>
+          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedIn /></SocialMediaIcon>
+          <SocialMediaIcon href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHub /></SocialMediaIcon>
+        </SocialMediaIcons>
+        <Copyright>© {currentYear} {Bio.name}. All rights reserved.</Copyright>
+      </FooterWrapper>
+    </FooterContainer>
+  );
+};
 
 export default Footer;

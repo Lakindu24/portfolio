@@ -31,6 +31,11 @@ const Top = styled.div`
   gap: 16px;
   align-items: flex-start;
   margin-bottom: 8px;
+
+  @media only screen and (max-width: 480px) {
+    flex-direction: column;
+    gap: 12px;
+  }
 `;
 
 const Image = styled.img`
@@ -42,21 +47,31 @@ const Image = styled.img`
   box-shadow: 0 4px 15px rgba(23, 92, 230, 0.2);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   background: ${({ theme }) => theme.card};
+  flex-shrink: 0;
   
-  &:hover {
-    transform: scale(1.15) rotate(5deg);
-    border-color: ${({ theme }) => theme.primary};
-    box-shadow: 0 8px 25px rgba(23, 92, 230, 0.4);
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.15) rotate(5deg);
+      border-color: ${({ theme }) => theme.primary};
+      box-shadow: 0 8px 25px rgba(23, 92, 230, 0.4);
+    }
   }
   
   @media only screen and (max-width: 768px) {
     height: 55px;
     width: 55px;
   }
+
+  @media only screen and (max-width: 480px) {
+    height: 48px;
+    width: 48px;
+    border-radius: 12px;
+  }
 `;
 
 const Body = styled.div`
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -72,9 +87,14 @@ const School = styled.div`
   background-clip: text;
   line-height: 1.3;
   margin-bottom: 4px;
+  overflow-wrap: break-word;
   
   @media only screen and (max-width: 768px) {
     font-size: 18px;
+  }
+
+  @media only screen and (max-width: 480px) {
+    font-size: 17px;
   }
 `;
 
@@ -84,7 +104,7 @@ const Degree = styled.div`
   color: ${({ theme }) => theme.text_secondary};
   margin-bottom: 6px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   
   &::before {
@@ -125,6 +145,18 @@ const Description = styled.div`
   @media only screen and (max-width: 768px) {
     font-size: 14px;
     padding: 14px;
+  }
+
+  @media only screen and (max-width: 480px) {
+    /* Justified text creates big gaps on narrow screens. */
+    text-align: left;
+    padding: 12px 12px 12px 14px;
+    border-left-width: 4px;
+    margin: 12px 0;
+
+    &::before {
+      display: none;
+    }
   }
 `;
 
@@ -174,11 +206,14 @@ const AnimatedContent = styled.div`
   display: flex;
   flex-direction: column;
   gap: 18px;
-  background: linear-gradient(145deg, rgba(29, 24, 54, 0.98) 0%, rgba(17, 25, 40, 0.98) 100%);
-  color: #fff;
-  box-shadow: 0 10px 40px rgba(23, 92, 230, 0.2);
+  background: ${({ theme }) =>
+    theme.mode === "light"
+      ? "rgba(255, 255, 255, 0.96)"
+      : "linear-gradient(145deg, rgba(29, 24, 54, 0.98) 0%, rgba(17, 25, 40, 0.98) 100%)"};
+  color: ${({ theme }) => theme.text_primary};
+  box-shadow: 0 10px 40px rgba(23, 92, 230, 0.14);
   backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid ${({ theme }) => theme.border};
   border-radius: 20px;
   padding: 28px;
   animation: ${fadeInUp} 0.6s ease forwards;
@@ -202,19 +237,42 @@ const AnimatedContent = styled.div`
     /* Avoid an always-running animation on every timeline item. */
   }
 
-  &:hover {
-    transform: translateY(-8px) scale(1.01);
-    box-shadow: 0 20px 60px rgba(23, 92, 230, 0.35);
-    border: 1px solid rgba(23, 92, 230, 0.4);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(23, 92, 230, 0.35);
+      border: 1px solid rgba(23, 92, 230, 0.4);
 
-    &::before {
-      animation: ${shimmer} 3s infinite linear;
+      &::before {
+        animation: ${shimmer} 3s infinite linear;
+      }
     }
   }
   
   @media only screen and (max-width: 768px) {
     padding: 20px;
     gap: 14px;
+  }
+
+  @media only screen and (max-width: 480px) {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+`;
+
+const DateBadge = styled.div`
+  display: inline-block;
+  color: ${({ theme }) => theme.text_primary};
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 12px;
+  background: ${({ theme }) => theme.primary + "22"};
+  border-radius: 12px;
+  border: 1px solid ${({ theme }) => theme.primary + "44"};
+
+  @media only screen and (max-width: 480px) {
+    font-size: 12px;
+    padding: 3px 10px;
   }
 `;
 
@@ -253,19 +311,7 @@ const EducationCard = ({ education }) => {
       contentArrowStyle={{
         borderRight: "7px solid rgba(23, 92, 230, 0.3)",
       }}
-      date={
-        <div style={{ 
-          color: "#fff", 
-          fontWeight: "600",
-          fontSize: "14px",
-          padding: "4px 12px",
-          background: "rgba(23, 92, 230, 0.2)",
-          borderRadius: "12px",
-          border: "1px solid rgba(23, 92, 230, 0.3)"
-        }}>
-          {education?.date}
-        </div>
-      }
+      date={<DateBadge>{education?.date}</DateBadge>}
       iconStyle={{
         background: "linear-gradient(135deg, #1d1836 0%, #2a2366 100%)",
         boxShadow: "0 0 0 4px rgba(23, 92, 230, 0.3)",
@@ -278,7 +324,9 @@ const EducationCard = ({ education }) => {
             <Image src={education?.img} alt={education?.school} />
             <Body>
               <School>{education?.school}</School>
-              <Degree>{education?.degree || education?.diploma}</Degree>
+              {(education?.degree || education?.diploma) && (
+                <Degree>{education.degree || education.diploma}</Degree>
+              )}
               {education?.grade && <Grade>{education.grade}</Grade>}
             </Body>
           </Top>
