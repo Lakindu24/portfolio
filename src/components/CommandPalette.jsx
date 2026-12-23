@@ -183,6 +183,17 @@ const CommandPalette = ({
         meta: "External",
         external: Bio.linkedin,
       },
+      ...(Bio.resume
+        ? [
+            {
+              id: "act-resume",
+              title: "Open Résumé / CV",
+              meta: "External",
+              keywords: "cv resume pdf download",
+              external: Bio.resume,
+            },
+          ]
+        : []),
     ];
 
     const projectItems = projects.map((p) => ({

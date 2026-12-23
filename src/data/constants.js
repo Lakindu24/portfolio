@@ -13,7 +13,7 @@ export const Bio = {
   description:
     "I build practical, user-focused web products with React, Node.js, and the MERN stack. I enjoy turning complex workflows into clear, reliable digital experiences.",
   github: "https://github.com/Lakindu24",
-  resume: "",
+  resume: "https://drive.google.com/file/d/19kh_xg-SMMD5GL5htkBbb2yGyT6mqC6q/view",
   email: "",
   linkedin: "https://www.linkedin.com/in/lakindu-kaluarachchi/",
   insta: "https://www.instagram.com/lakindu_naveesha/",
